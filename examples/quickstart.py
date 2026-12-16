@@ -9,7 +9,7 @@ import os
 import urllib.parse
 import urllib.request
 
-URL = "https://api.okdata.online/v1/kuaishou/videos/search"
+URL = "https://api.okdata.online/v1/kuaishou/search/videos"
 PARAMS = {"query": "露营装备"}
 
 
