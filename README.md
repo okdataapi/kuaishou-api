@@ -2,7 +2,7 @@
 
 **快手数据 API · 快手视频搜索 · 快手评论采集 · 快手用户主页和作品 · 快手热榜。**
 
-这个仓库是 [okdata](https://okdata.online/zh/?src=gh-kuaishou-api) 的快手接口示例：16 个接口在线可用，一个 API Key 调用，按次计费（$0.0025 起），不用订阅。不用登录平台账号，不用 Cookie，不开浏览器，所以也不存在账号被风控的问题。
+这个仓库是 [okdata](https://okdata.online/zh/?src=gh-kuaishou-api) 的快手接口示例：20 个接口在线可用，一个 API Key 调用，按次计费（$0.0025 起），不用订阅。不用登录平台账号，不用 Cookie，不开浏览器，所以也不存在账号被风控的问题。
 
 [免费注册拿 Key（新 key 自带 $0.20 试用额度）](https://okdata.online/zh/signup/?src=gh-kuaishou-api) · [全部接口文档](https://okdata.online/zh/apis/?src=gh-kuaishou-api) · [接入 AI（MCP）](https://okdata.online/zh/mcp/?src=gh-kuaishou-api)
 
@@ -12,7 +12,7 @@
 |---|---|---|---|
 | [快手视频搜索](https://okdata.online/zh/apis/kuaishou/videos/search/?src=gh-kuaishou-api) | 按关键词搜视频，可按最新或最多点赞排，可按发布时间和时长筛选：文案、作者、播放、点赞、评论和分享。 | $0.022 / 次 | `GET /v1/kuaishou/search/videos` |
 | [快手作品详情](https://okdata.online/zh/apis/kuaishou/videos/get/?src=gh-kuaishou-api) | 按 ID 或链接（v.kuaishou.com 短链也行）取一个作品：文案、作者、播放、点赞、评论和分享。 | $0.0025 / 次 | `GET /v1/kuaishou/get/video` |
-| [快手作品评论](https://okdata.online/zh/apis/kuaishou/videos/comments/list/?src=gh-kuaishou-api) | 作品的一级评论：内容、评论者、点赞、发布时间和 IP 属地。第一页条数多，常见 30 到 40 条：先是快手精选的评论，再是最新的；之后每页约 10 条，从新到旧。精选评论可能在后面的页里再出现一次，按 id 去重。 | $0.0025 / 次 | `GET /v1/kuaishou/list/video_comments` |
+| [快手作品评论](https://okdata.online/zh/apis/kuaishou/videos/comments/list/?src=gh-kuaishou-api) | 作品的一级评论：内容、评论者、点赞、发布时间和 IP 属地。第一页条数多，常见 30 到 40 条：先是快手精选的评论，再是最新的；之后每页约 20 条，从新到旧。精选评论可能在后面的页里再出现一次，按 id 去重。 | $0.0025 / 次 | `GET /v1/kuaishou/list/video_comments` |
 | [快手评论回复](https://okdata.online/zh/apis/kuaishou/comments/replies/list/?src=gh-kuaishou-api) | 按评论 ID 和所在作品 ID 取一级评论下的回复：内容、回复者、点赞、发布时间和 IP 属地。 | $0.0025 / 次 | `GET /v1/kuaishou/list/comment_replies` |
 | [快手账号信息](https://okdata.online/zh/apis/kuaishou/users/get/?src=gh-kuaishou-api) | 按用户 ID 取账号：名称、快手号、简介、粉丝、关注、作品数、获赞总数、认证和 IP 属地。 | $0.022 / 次 | `GET /v1/kuaishou/get/user` |
 | [快手账号搜索](https://okdata.online/zh/apis/kuaishou/users/search/?src=gh-kuaishou-api) | 按关键词找账号，可只要认证账号或正在直播的，可按性别筛选或按粉丝数排：用户 ID、名称、快手号、简介、粉丝数和认证。 | $0.022 / 次 | `GET /v1/kuaishou/search/users` |
@@ -26,6 +26,10 @@
 | [快手分类热榜](https://okdata.online/zh/apis/kuaishou/hotspots/list/?src=gh-kuaishou-api) | 快手分类热榜之一，约 50 条，带热度：文娱榜、社会榜、有用榜或挑战榜。综合热榜见 kuaishou.trends.list。 | $0.0025 / 次 | `GET /v1/kuaishou/hotspots/list` |
 | [快手品牌榜](https://okdata.online/zh/apis/kuaishou/brands/trending/?src=gh-kuaishou-api) | 快手某个行业的品牌榜，最多 50 个品牌，按榜单顺序，每个带热度。 | $0.0025 / 次 | `GET /v1/kuaishou/brands/trending` |
 | [快手音乐榜](https://okdata.online/zh/apis/kuaishou/music/trending/?src=gh-kuaishou-api) | 快手热歌榜，按榜单顺序，每页约 25 首：音乐 ID、歌名、歌手、时长、封面和音频链接，榜单热度在 ext 里。 | $0.0025 / 次 | `GET /v1/kuaishou/music/trending` |
+| [快手直播搜索](https://okdata.online/zh/apis/kuaishou/live/search/?src=gh-kuaishou-api) | 按关键词搜快手正在直播的直播间，每页 10 个：直播间 ID、标题、封面、开播时间和点赞数，以及主播（用户 ID，即 kuaishou.get.user 用的那个，昵称和头像）。 | $0.022 / 次 | `GET /v1/kuaishou/search/live_rooms` |
+| [快手热搜人物榜](https://okdata.online/zh/apis/kuaishou/users/trending/?src=gh-kuaishou-api) | 快手热搜人物榜：当前被搜得最多的 50 个账号，按榜单顺序，每个带用户 ID（即 kuaishou.get.user 用的那个）和昵称；ext 里有榜单名次、热度和上榜原因（作品更新、搜索量飙升等）。 | $0.0025 / 次 | `GET /v1/kuaishou/trending/users` |
+| [快手精选推荐（首页推荐）](https://okdata.online/zh/apis/kuaishou/home/videos/list/?src=gh-kuaishou-api) | 快手「精选」推荐流给访客推的视频，每次几条：文案、链接、作者、播放数、点赞数、评论数、分享数和发布时间。内容由快手挑选。 | $0.0025 / 次 | `GET /v1/kuaishou/list/home_videos` |
+| [快手音乐搜索](https://okdata.online/zh/apis/kuaishou/music/search/?src=gh-kuaishou-api) | 按关键词（歌名或歌手）搜快手音乐，每页约 48 首：音乐 ID、歌名、歌手、时长、封面、音频文件和使用它的作品数。音乐榜用 kuaishou.music.trending。 | $0.022 / 次 | `GET /v1/kuaishou/search/music` |
 
 ## 快速开始
 
@@ -102,7 +106,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ## English
 
-Examples for the okdata Kuaishou API: 16 live endpoints behind one API key, pay per call from $0.0025, no platform login or cookies. Sign up at https://okdata.online/signup/?src=gh-kuaishou-api, docs at https://okdata.online/apis/?src=gh-kuaishou-api, MCP at https://okdata.online/mcp/?src=gh-kuaishou-api.
+Examples for the okdata Kuaishou API: 20 live endpoints behind one API key, pay per call from $0.0025, no platform login or cookies. Sign up at https://okdata.online/signup/?src=gh-kuaishou-api, docs at https://okdata.online/apis/?src=gh-kuaishou-api, MCP at https://okdata.online/mcp/?src=gh-kuaishou-api.
 
 ## License
 
